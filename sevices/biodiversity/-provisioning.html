@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🌾 Provisioning Services Request</title>
+  <link rel="stylesheet" href="all-services.css">
+</head>
+<body>
+  <button class="back-btn" onclick="window.location.href='biodiversity.html'"> Back</button>
+
+  <div class="main-container">
+     <header>
+        <h1>🌾 Provisioning Services Request</h1>
+        <p class="subtitle">Department of Environment and Natural Resources — PENRO Biliran</p>
+      </header>
+
+    <div class="section">
+      <h2>📘 What are Provisioning Services?</h2>
+      <p>
+        Provisioning services are ecosystem benefits that provide essential materials such as timber, water, and plant or wildlife resources. This form allows you to request access or permits for collecting or using these resources for community, research, or personal purposes.
+      </p>
+    </div>
+
+    <div class="section">
+      <h2>📝 Submit Your Request</h2>
+      <div class="form-group">
+          <label for="fullname">Full Name:</label>
+          <input type="text" id="fullname" name="fullname" placeholder="e.g. Juan Dela Cruz" required>
+        </div>
+
+        <div class="form-group">
+          <label for="address">Address:</label>
+          <input type="text" id="address" name="address" placeholder="e.g. Brgy. XYZ, Naval, Biliran" required>
+        </div>
+
+        <div class="form-group">
+          <label for="contact">Contact Number:</label>
+          <input type="text" id="contact" name="contact" placeholder="e.g. 09123456789" required>
+        </div>
+
+        <div class="form-group">
+          <label for="provision-type">Type of Provisioning Request:</label>
+          <select id="provision-type" name="provision-type" required>
+            <option value="" disabled selected>Select a type</option>
+            <option value="seedlings">Seedling Distribution</option>
+            <option value="water">Water Extraction Access</option>
+            <option value="forest-products">Forest Product Collection</option>
+            <option value="wildlife-collection">Wildlife/Plant Collection (for research)</option>
+            <option value="bioprospecting">Bioprospecting Permit</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="purpose">Purpose of Request:</label>
+          <input type="text" id="purpose" name="purpose" placeholder="e.g. Community tree planting, academic research" required>
+        </div>
+
+        <div class="form-group">
+          <label for="quantity">Requested Quantity / Area:</label>
+          <input type="text" id="quantity" name="quantity" placeholder="e.g. 100 seedlings, 500L/day water, 10kg rattan" required>
+        </div>
+
+        <div class="form-group">
+          <label for="valid-id">Valid ID Number:</label>
+          <input type="text" id="valid-id" name="valid-id" placeholder="e.g. GOV-ID-12345" required>
+        </div>
+
+        <div class="form-group">
+          <label for="duration">Intended Use Period (in months):</label>
+          <input type="number" id="duration" name="duration" placeholder="e.g. 3" required>
+        </div>
+
+        <button type="submit" class="submit-btn">📤 Submit Request</button>
+      <div id="successMessage" class="success-message">✅ Request submitted successfully!</div>
+    </div>
+  </div>
+
+  <script>
+    document.getElementById("treeForm").addEventListener("submit", function(e){
+      e.preventDefault();
+      document.getElementById("successMessage").style.display = "block";
+      this.reset();
+    });
+  </script>
+</body>
+</html>

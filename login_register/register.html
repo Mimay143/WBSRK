@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Register</title>
+  <link rel="stylesheet" href="register.css">
+</head>
+<body>
+
+  <a href="../index.html" class="back-button">Back</a>
+
+  <div class="container">
+    <h2 class="logo-heading">
+      <img src="../images/logo.png" alt="Logo">
+      <p class="subtitle">Department of Environment and Natural Resources — PENRO Biliran</p>
+    </h2>
+
+    <form id="registerForm">
+
+      <input type="text" id="fullName" placeholder="Full Name" required>
+      <input type="email" id="email" placeholder="Email" required>
+      <input type="tel" id="phone" placeholder="Phone Number" required>
+
+      <input type="text" id="username" placeholder="Username" required>
+      <input type="password" id="password" placeholder="Password" required>
+      <input type="password" id="confirmPassword" placeholder="Confirm Password" required>
+
+      <select id="role" required>
+        <option disabled selected>Select Role</option>
+        <option>Admin</option>
+        <option>Staff</option>
+        <option>Client</option>
+      </select>
+
+      <button type="submit">Register</button>
+
+      <p>Already have an account? <a href="login.html">Login</a></p>
+
+    </form>
+  </div>
+
+  <script src="register.js"></script>
+</body>
+</html>

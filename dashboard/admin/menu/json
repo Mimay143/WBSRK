@@ -1,0 +1,11 @@
+{
+  "fullName": "John Doe",
+  "contact": "09123456789",
+  "requestType": "Application",
+  "description": "Requesting permit...",
+  "attachments": ["file1.pdf"],
+  "trackingNumber": "PENRO-123456-789",
+  "status": "Pending",
+  "kioskId": "TERMINAL-1234",
+  "submittedAt": "timestamp"
+}

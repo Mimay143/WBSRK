@@ -1,0 +1,131 @@
+/* Google Font */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap');
+
+:root {
+  --background: #f8fafc;
+  --card: #ffffff;
+  --text: #0f172a;
+  --muted: #64748b;
+  --primary: #3b82f6;
+  --success: #10b981;
+  --danger: #ef4444;
+  --radius: 10px;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background: var(--background);
+  color: var(--text);
+  padding: 30px;
+}
+
+/* Layout */
+.container {
+  max-width: 1600px;
+  margin: auto;
+}
+
+h1 {
+  font-size: 24px;
+  margin-bottom: 20px;
+  font-weight: 600;
+}
+
+/* Controls */
+.controls {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+
+input, select, button {
+  padding: 10px 14px;
+  border: 1px solid #e2e8f0;
+  border-radius: var(--radius);
+  font-size: 14px;
+  background: var(--card);
+  font-family: inherit;
+}
+
+input {
+  flex: 1;
+  min-width: 220px;
+  outline: none;
+}
+
+button {
+  cursor: pointer;
+  font-weight: 600;
+}
+
+/* Table */
+.table-wrapper {
+  background: var(--card);
+  border-radius: var(--radius);
+  padding: 16px;
+  box-shadow: 0 4px 18px rgba(2, 6, 23, 0.06);
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+thead th {
+  text-align: left;
+  padding: 12px 10px;
+  border-bottom: 2px solid #f1f5f9;
+  background-color:  #2d6a4f;
+  color: black;
+  font-weight: 600;
+}
+
+tbody td {
+  padding: 12px 10px;
+  border-bottom: 1px dashed #e2e8f0;
+}
+
+/* Status */
+.status {
+  font-weight: 600;
+}
+
+.notstarted {
+  color: var(--muted);
+}
+
+.ongoing {
+  color: var(--primary);
+}
+
+.completed {
+  color: var(--success);
+}
+
+/* Overdue */
+.overdue {
+  background: rgba(239, 68, 68, 0.05);
+}
+
+.overdue .deadline {
+  color: var(--danger);
+  font-weight: 700;
+}
+
+/* Action Icons */
+.action-btn {
+  background: none;
+  border: none;
+  font-size: 18px;
+  cursor: pointer;
+  margin-right: 8px;
+}
+

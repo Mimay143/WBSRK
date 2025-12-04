@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Generate Reports</title>
+  <link rel="stylesheet" href="generate.css">
+</head>
+<body>
+
+<div class="container">
+  <h1>📑 Generate Reports</h1>
+
+  <div class="controls">
+
+    <!-- Select Submission or Task -->
+    <select id="selectItem">
+      <option value="">Select submission or task</option>
+    </select>
+
+    <!-- Report Type -->
+    <select id="reportType">
+      <option value="">Choose report type</option>
+      <option value="PDF">PDF (.pdf)</option>
+      <option value="DOCX">Word (.docx)</option>
+      <option value="CSV">CSV (.csv)</option>
+    </select>
+
+    <!-- Date Range -->
+    <div class="date-group">
+      <div>
+        <label>From:</label>
+        <input type="date" id="dateFrom">
+      </div>
+      <div>
+        <label>To:</label>
+        <input type="date" id="dateTo">
+      </div>
+    </div>
+
+    <!-- Report Range -->
+    <select id="rangeType">
+      <option value="">Date range type</option>
+      <option value="Daily">Daily</option>
+      <option value="Weekly">Weekly</option>
+      <option value="Monthly">Monthly</option>
+    </select>
+
+    <button class="btn primary" id="generateBtn">⚙ Generate Report</button>
+  </div>
+
+  <!-- Results -->
+  <div class="card" id="reportOutput" style="display: none;">
+    <h3>🧾 Report Summary</h3>
+    <div id="outputDetails"></div>
+
+    <!-- Analytics (Optional) -->
+    <div class="analytics" id="analyticsSection">
+      <h4>📊 Analytics</h4>
+      <ul>
+        <li>Submission Performance: <span id="perf"></span></li>
+        <li>Daily/Weekly Breakdown: <span id="breakdown"></span></li>
+        <li>Staff Task Completion Rate: <span id="rate"></span></li>
+      </ul>
+    </div>
+
+    <button class="btn success" id="downloadBtn">⬇ Download Report</button>
+  </div>
+</div>
+
+<script type="module" src="firebase.js"></script>
+<script src="generate.js"></script>
+</body>
+</html>

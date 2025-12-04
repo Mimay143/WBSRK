@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🧬 Supporting Services Request</title>
+  <link rel="stylesheet" href="all-services.css">
+</head>
+<body>
+  <button class="back-btn" onclick="window.location.href='biodiversity.html'"> Back</button>
+
+  <div class="main-container">
+     <header>
+        <h1>🧬 Supporting Services Request</h1>
+        <p class="subtitle">Department of Environment and Natural Resources — PENRO Biliran</p>
+      </header>
+
+    <div class="section">
+      <h2>📘 What are Supporting Services?</h2>
+      <p>
+        Supporting services are fundamental ecological functions like soil formation, habitat mapping, nutrient cycling, and biodiversity monitoring. These enable and sustain all other ecosystem services and scientific understanding of nature.
+      </p>
+    </div>
+
+    <div class="section">
+      <h2>📋 Example Requests</h2>
+      <ul>
+        <li>Soil Formation Study / Request</li>
+        <li>Biodiversity or Ecosystem Monitoring</li>
+        <li>Academic Research on Ecological Processes</li>
+        <li>Habitat Mapping or Nutrient Survey</li>
+      </ul>
+    </div>
+
+    <div class="section">
+      <h2>📝 Submit Supporting Request</h2>
+      <div class="form-group">
+          <label for="fullname">Full Name:</label>
+          <input type="text" id="fullname" name="fullname" placeholder="e.g. Juan Dela Cruz" required>
+        </div>
+
+        <div class="form-group">
+          <label for="address">Address:</label>
+          <input type="text" id="address" name="address" placeholder="e.g. Brgy. GHI, Naval, Biliran" required>
+        </div>
+
+        <div class="form-group">
+          <label for="contact">Contact Number:</label>
+          <input type="text" id="contact" name="contact" placeholder="e.g. 09123456789" required>
+        </div>
+
+        <div class="form-group">
+          <label for="support-type">Type of Supporting Service:</label>
+          <select id="support-type" name="support-type" required>
+            <option value="" disabled selected>Select a service</option>
+            <option value="soil-study">Soil Formation Study / Request</option>
+            <option value="biodiversity-monitoring">Biodiversity or Ecosystem Monitoring</option>
+            <option value="research">Academic Research on Ecological Processes</option>
+            <option value="habitat-mapping">Habitat Mapping or Nutrient Survey</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="purpose">Purpose of Request:</label>
+          <input type="text" id="purpose" name="purpose" placeholder="e.g. Thesis research, government survey" required>
+        </div>
+
+        <div class="form-group">
+          <label for="location">Research / Survey Location:</label>
+          <input type="text" id="location" name="location" placeholder="e.g. Upland Forest, Riverbank" required>
+        </div>
+
+        <div class="form-group">
+          <label for="valid-id">Valid ID Number:</label>
+          <input type="text" id="valid-id" name="valid-id" placeholder="e.g. GOV-ID-32154" required>
+        </div>
+
+        <button type="submit" class="submit-btn">📤 Submit Request</button>
+      <div id="successMessage" class="success-message">✅ Request submitted successfully!</div>
+    </div>
+  </div>
+
+  <script>
+    document.getElementById("treeForm").addEventListener("submit", function(e){
+      e.preventDefault();
+      document.getElementById("successMessage").style.display = "block";
+      this.reset();
+    });
+  </script>
+</body>
+</html>

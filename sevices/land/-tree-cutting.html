@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tree Cutting Permit</title>
+  <link rel="stylesheet" href="all-services.css">
+</head>
+<body>
+  <button class="back-btn" onclick="window.location.href='land.html'"> Back</button>
+
+  <div class="main-container">
+     <header>
+        <h1>🌳 Tree Cutting Permit Application</h1>
+        <p class="subtitle">Department of Environment and Natural Resources — PENRO Biliran</p>
+      </header>
+
+    <div class="section">
+      <h2>📘 Permit Guidelines</h2>
+      <ul>
+        <li>Submit complete documents including valid ID, lot plan, and photos.</li>
+        <li>Valid reasons include diseased trees, development, or hazard prevention.</li>
+        <li>Site inspection will be conducted before permit approval.</li>
+        <li><strong>Note:</strong> Unauthorized tree cutting is punishable by law.</li>
+      </ul>
+    </div>
+
+    <div class="section">
+      <div class="form-group">
+          <label for="fullname">Full Name</label>
+          <input type="text" id="fullname" name="fullname" placeholder="e.g., Juan Dela Cruz" required>
+        </div>
+
+        <div class="form-group">
+          <label for="address">Property Address</label>
+          <input type="text" id="address" name="address" placeholder="e.g., Brgy. Poblacion, Naval" required>
+        </div>
+
+        <div class="form-group">
+          <label for="trees">Number of Trees</label>
+          <input type="number" id="trees" name="trees" min="1" placeholder="e.g., 3" required>
+        </div>
+
+        <div class="form-group">
+          <label for="reason">Reason for Cutting</label>
+          <textarea id="reason" name="reason" rows="4" placeholder="State the reason clearly (e.g., tree is hazardous or diseased)" required></textarea>
+        </div>
+
+        <div class="form-group">
+          <label for="documents">Upload Supporting Documents</label>
+          <input type="file" id="documents" name="documents" accept="image/*" multiple>
+        </div>
+
+        <button type="submit" class="submit-btn">📤 Submit Application</button>
+      <div id="successMessage" class="success-message">✅ Request submitted successfully!</div>
+
+      <!-- ✅ New section placed here -->
+    <section class="status card">
+      <h3>📍 Application Status</h3>
+      <p>You may check your application status by contacting the PENRO office or using the tracking system provided in the kiosk.</p>
+    </section>
+    </div>
+  </div>
+
+  <script>
+    document.getElementById("treeForm").addEventListener("submit", function(e){
+      e.preventDefault();
+      document.getElementById("successMessage").style.display = "block";
+      this.reset();
+    });
+  </script>
+</body>
+</html>

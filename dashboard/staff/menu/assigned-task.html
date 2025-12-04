@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Assigned Tasks</title>
+  <link rel="stylesheet" href="assigned.css">
+</head>
+<body>
+
+<div class="container">
+  <h1>📋 Assigned Tasks</h1>
+
+  <!-- Controls -->
+  <div class="controls">
+    <input type="text" id="searchInput" placeholder="🔍 Search tasks...">
+    
+    <select id="filterStaff">
+      <option value="">All Staff</option>
+      <option value="Ariel">Ariel</option>
+      <option value="Bianca">Bianca</option>
+      <option value="Carlos">Carlos</option>
+      <option value="Carlos">Erick</option>
+    </select>
+
+    <select id="filterStatus">
+      <option value="">All Status</option>
+      <option value="Not started">Not started</option>
+      <option value="Ongoing">Ongoing</option>
+      <option value="Completed">Completed</option>
+    </select>
+  </div>
+
+  <!-- Task Table -->
+  <div class="table-wrapper">
+    <table>
+      <thead>
+        <tr>
+          <th>Task ID</th>
+          <th>Staff Name</th>
+          <th>Description</th>
+          <th>Submission ID</th>
+          <th>Deadline</th>
+          <th>Status</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+
+      <tbody id="taskBody"></tbody>
+    </table>
+  </div>
+</div>
+
+<script type="module" src="firebase.js"></script>
+<script src="assigned.js"></script>
+</body>
+</html>

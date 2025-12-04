@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PENRO Client Dashboard</title>
+  <link rel="stylesheet" href="client-dashboard.css" />
+</head>
+<body>
+  <div class="dashboard-container">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="logo-section">
+        <img src="../../images/logo.png" alt="Logo" class="logo-img" />
+        <h2>PENRO Client Dashboard</h2>
+      </div>
+
+      <nav class="menu">
+        <button class="menu-item active" onclick="showContent('dashboard', event)">
+          <img src="../../images/dashboard-icon.webp" class="icon"> <span>Dashboard</span>
+        </button>
+
+        <button class="menu-item" onclick="showContent('service-request', event)">
+          <img src="../../images/service-request-icon.png" class="icon"> <span>Service Request</span>
+        </button>
+      
+        <button class="menu-item" onclick="showContent('track-application', event)">
+          <img src="../../images/track-icon.png" class="icon"> <span>Track Application</span>
+        </button>
+
+        <button class="menu-item" onclick="showContent('give-feedback', event)">
+          <img src="../../images/feedback-icon.png" class="icon"> <span>Give Feedback</span>
+        </button>
+
+        <button class="menu-item" onclick="showContent('announcements', event)">
+          <img src="../../images/announcement-icon.png" class="icon"> <span>Announcements</span>
+        </button>
+      </nav>
+
+      <button class="logout-btn" onclick="logout()">Log Out</button>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <header class="header">
+        <h1>Welcome, Client!</h1>
+        <p>Here you can submit requests, track status, and view important announcements.</p>
+      </header>
+
+      <!-- Client Dashboard Section -->
+      <section id="dashboard" class="dashboard-section">
+        <h2>🏠 Dashboard</h2>
+
+        <!-- Personal Submission Stats -->
+        <div class="cards">
+          <div class="card">
+            <h3>Total Requests Submitted</h3>
+            <p id="totalRequests">0</p>
+          </div>
+          <div class="card">
+            <h3>Pending</h3>
+            <p id="pendingCount">0</p>
+          </div>
+          <div class="card">
+            <h3>In-Process</h3>
+            <p id="inprocessCount">0</p>
+          </div>
+          <div class="card">
+            <h3>Approved</h3>
+            <p id="approvedCount">0</p>
+          </div>
+          <div class="card">
+            <h3>Rejected</h3>
+            <p id="rejectedCount">0</p>
+          </div>
+        </div>
+
+        <!-- Recent Applications Table -->
+        <div class="activity-feed">
+          <h2>📝 Recent Applications</h2>
+          <div class="table-wrap">
+            <table id="applicationsTable" class="apps-table">
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Request Type</th>
+                  <th>Date Submitted</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Notifications Center -->
+        <div class="activity-feed">
+          <div class="card-header">
+            <h2>🔔 Notifications</h2>
+            <button id="markReadBtn" class="btn small ghost">Mark all read</button>
+          </div>
+          <div id="notifList" class="notif-list"></div>
+        </div>
+      </section>
+
+      <!-- Other Sections -->
+      <section id="service-request" style="display:none;">
+        <iframe src="../client/menu/service-request.html" 
+          style="width:100%;height:80vh;border:none;"></iframe>
+      </section>
+      
+      <section id="track-application" style="display:none;">
+        <iframe src="../client/menu/track-application.html" 
+          style="width:100%;height:80vh;border:none;"></iframe>
+      </section>
+
+      <section id="give-feedback" style="display:none;">
+        <iframe src="../client/menu/give-feedback.html" 
+          style="width:100%;height:80vh;border:none;"></iframe>
+      </section>
+
+      <section id="announcements" style="display:none;">
+        <iframe src="../client/menu/announcements.html" 
+          style="width:100%;height:80vh;border:none;"></iframe>
+      </section>
+    </main>
+  </div>
+
+  <script src="client-dashboard.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Information Management - Admin</title>
+  <link rel="stylesheet" href="info.css">
+</head>
+<body>
+
+  <main class="info-management">
+
+    <header class="module-header">
+      <h1>Information Management</h1>
+      <p>Manage services, office information, and homepage content</p>
+    </header>
+
+    <!-- Tabs -->
+    <nav class="tabs" role="tablist" aria-label="Information Management Tabs">
+      <button class="tab-btn active" data-tab="services" role="tab" aria-selected="true">Manage Services</button>
+      <button class="tab-btn" data-tab="office" role="tab" aria-selected="false">Office Information</button>
+      <button class="tab-btn" data-tab="homepage" role="tab" aria-selected="false">Homepage / Kiosk Content</button>
+    </nav>
+
+    <!-- Tab Contents -->
+    <section id="services" class="tab-content active" role="tabpanel" aria-labelledby="services-tab">
+      <h2>Manage Service Information</h2>
+      <form id="serviceForm">
+        <div class="form-group">
+          <label for="serviceName">Service Name <span>*</span></label>
+          <input type="text" id="serviceName" placeholder="Enter service name" required>
+        </div>
+
+        <div class="form-group">
+          <label for="serviceDesc">Description <span>*</span></label>
+          <textarea id="serviceDesc" placeholder="Enter service description" required></textarea>
+        </div>
+
+        <div class="form-group">
+          <label for="serviceRequirements">Requirements</label>
+          <input type="text" id="serviceRequirements" placeholder="Comma separated requirements">
+        </div>
+
+        <div class="form-group">
+          <label for="serviceTime">Processing Time</label>
+          <input type="text" id="serviceTime" placeholder="E.g., 2-3 days">
+        </div>
+
+        <button type="submit" class="primary">Add Service</button>
+      </form>
+
+      <div class="table-section">
+        <table id="servicesTable">
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Description</th>
+              <th>Requirements</th>
+              <th>Processing Time</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <!-- Services will appear here dynamically -->
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="office" class="tab-content" role="tabpanel" aria-labelledby="office-tab">
+      <h2>Manage Office Information</h2>
+      <form id="officeForm">
+        <div class="form-group">
+          <label for="officeName">Office Name <span>*</span></label>
+          <input type="text" id="officeName" placeholder="Enter office name" required>
+        </div>
+
+        <div class="form-group">
+          <label for="officeAddress">Address <span>*</span></label>
+          <input type="text" id="officeAddress" placeholder="Enter address" required>
+        </div>
+
+        <div class="form-group">
+          <label for="officeContact">Contact Info <span>*</span></label>
+          <input type="text" id="officeContact" placeholder="Phone, email, etc." required>
+        </div>
+
+        <div class="form-group">
+          <label for="officeAbout">About Office</label>
+          <textarea id="officeAbout" placeholder="Brief description about the office"></textarea>
+        </div>
+
+        <div class="form-group">
+          <label for="officeHours">Office Hours</label>
+          <input type="text" id="officeHours" placeholder="E.g., Mon-Fri 8:00AM - 5:00PM">
+        </div>
+
+        <button type="submit" class="primary">Save Information</button>
+      </form>
+    </section>
+
+    <section id="homepage" class="tab-content" role="tabpanel" aria-labelledby="homepage-tab">
+      <h2>Manage Homepage / Kiosk Content</h2>
+      <form id="homepageForm">
+        <div class="form-group">
+          <label for="bannerText">Banner Text</label>
+          <input type="text" id="bannerText" placeholder="Text to display on homepage banner">
+        </div>
+
+        <div class="form-group">
+          <label for="bannerImage">Banner Image</label>
+          <input type="file" id="bannerImage" accept="image/*">
+        </div>
+
+        <div class="form-group">
+          <label for="officeLogo">Office Logo</label>
+          <input type="file" id="officeLogo" accept="image/*">
+        </div>
+
+        <div class="form-group">
+          <label for="homepageInfo">Additional Information</label>
+          <textarea id="homepageInfo" placeholder="Extra content or info for homepage"></textarea>
+        </div>
+
+        <button type="submit" class="primary">Save Homepage Content</button>
+      </form>
+    </section>
+
+  </main>
+
+  <script src="info.js" defer></script>
+  <script src="keyboard.js" defer></script>
+
+</body>
+</html>

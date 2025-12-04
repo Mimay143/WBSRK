@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PENRO Staff Dashboard</title>
+  <link rel="stylesheet" href="staff-dashboard.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+  <aside class="sidebar">
+    <div class="logo-section">
+      <img src="../../images/logo.png" alt="PENRO Logo" class="logo" />
+      <h2>PENRO Staff Panel</h2>
+    </div>
+
+    <nav class="menu">
+      <button class="menu-item active" onclick="showContent('overview', event)">
+        <img src="../../images/dashboard-icon.webp" class="icon"> <span>Dashboard</span>
+      </button>
+      <button class="menu-item" onclick="showContent('process', event)">
+        <img src="../../images/process-icon.png" class="icon"> <span>Process Submission</span>
+      </button>
+      <button class="menu-item" onclick="showContent('update', event)">
+        <img src="../../images/status-icon.jpg" class="icon"> <span>Update Status</span>
+      </button>
+      <button class="menu-item" onclick="showContent('assigned-tasks', event)">
+        <img src="../../images/assigned-task-icon.jpg" class="icon"> <span>Assigned Tasks</span>
+      </button>
+      <button class="menu-item" onclick="showContent('reports', event)">
+        <img src="../../images/generate-report-icon.jpg" class="icon"> <span>Generate Reports</span>
+      </button>
+    </nav>
+
+    <button class="logout-btn">Logout</button>
+  </aside>
+
+  <main class="content">
+    <header class="header">
+      <h1>Welcome, Staff!</h1>
+      <p>Here you can manage your tasks and submissions efficiently.</p>
+    </header>
+
+    <section id="overview" class="content-section">
+      <h1>🏠 Dashboard</h1>
+
+      <!-- Summary Cards -->
+      <div class="cards">
+        <div class="card">
+          <h3>Total Submissions</h3>
+          <p id="totalSubmissions">0</p>
+        </div>
+        <div class="card">
+          <h3>Pending / In-Process / Approved / Rejected</h3>
+          <p id="submissionStatus">0 / 0 / 0 / 0</p>
+        </div>
+        <div class="card">
+          <h3>Assigned Tasks</h3>
+          <p id="assignedTasks">0</p>
+        </div>
+        <div class="card">
+          <h3>Reports Generated</h3>
+          <p id="reportsGenerated">0</p>
+        </div>
+      </div>
+
+      <!-- Recent Transactions -->
+      <div class="activity-feed">
+        <h2>📝 Recent Transactions</h2>
+        <ul id="recentTransactions"></ul>
+      </div>
+
+      <!-- Notifications -->
+      <div class="activity-feed">
+        <h2>🔔 Notifications</h2>
+        <ul id="notificationsList"></ul>
+      </div>
+
+      <!-- Submission Trend Chart -->
+      <div class="chart-card">
+        <h2>📊 Submission Trend</h2>
+        <canvas id="submissionChart" height="150"></canvas>
+      </div>
+    </section>
+
+    <section id="process" class="content-section">
+      <iframe src="../staff/menu/process.html"></iframe>
+    </section>
+
+    <section id="update" class="content-section">
+      <iframe src="../staff/menu/update-status.html"></iframe>
+    </section>
+
+    <section id="assigned-tasks" class="content-section">
+      <iframe src="../staff/menu/assigned-task.html"></iframe>
+    </section>
+
+    <section id="reports" class="content-section">
+      <iframe src="../staff/menu/generate-reports.html"></iframe>
+    </section>
+  </main>
+
+  <script src="staff-dashboard.js" defer></script>
+</body>
+</html>

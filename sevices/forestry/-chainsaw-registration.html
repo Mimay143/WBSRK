@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chainsaw Registration</title>
+  <link rel="stylesheet" href="all-services.css">
+</head>
+<body>
+  <button class="back-btn" onclick="window.location.href='forestry.html'"> Back</button>
+
+  <div class="main-container">
+     <header>
+        <h1>🪚 Chainsaw Registration</h1>
+        <p class="subtitle">Department of Environment and Natural Resources — PENRO Biliran</p>
+      </header>
+
+    <div class="section">
+      <h2>📘 Overview</h2>
+      <p>
+        Chainsaw registration is required under Republic Act No. 9175 to regulate the ownership, possession, and use of chainsaws. Individuals or entities must register chainsaws with the DENR through PENRO to ensure they are used legally and for authorized forestry purposes.
+      </p>
+    </div>
+
+    <div class="section">
+      <h2>✅ Requirements</h2>
+      <ul>
+        <li>Proof of Ownership (receipt or notarized affidavit)</li>
+        <li>Valid ID of owner</li>
+        <li>Barangay Clearance</li>
+        <li>Purpose of use (e.g., plantation harvesting, construction)</li>
+        <li>Photograph of the chainsaw (with visible serial number)</li>
+      </ul>
+    </div>
+
+    <div class="section">
+      <h2>📝 Register Your Chainsaw</h2>
+      <div class="form-group">
+          <label for="fullname">Full Name:</label>
+          <input type="text" id="fullname" name="fullname" placeholder="e.g., Juan Dela Cruz" required>
+        </div>
+
+        <div class="form-group">
+          <label for="address">Address:</label>
+          <input type="text" id="address" name="address" placeholder="e.g., Brgy. Hugpa, Naval, Biliran" required>
+        </div>
+
+        <div class="form-group">
+          <label for="contact">Contact Number:</label>
+          <input type="text" id="contact" name="contact" placeholder="e.g., 09123456789" required>
+        </div>
+
+        <div class="form-group">
+          <label for="ownership">Proof of Ownership:</label>
+          <input type="file" id="ownership" name="ownership" required>
+        </div>
+
+        <div class="form-group">
+          <label for="purpose">Purpose of Chainsaw Use:</label>
+          <textarea id="purpose" name="purpose" rows="4" placeholder="e.g., Bamboo plantation clearing, construction work, etc." required></textarea>
+        </div>
+
+        <div class="form-group">
+          <label for="photo">Chainsaw Photo (with serial number):</label>
+          <input type="file" id="photo" name="photo" required>
+        </div>
+
+        <button type="submit" class="submit-btn">📤 Submit Registration</button>
+      </form>
+      <div id="successMessage" class="success-message">✅ Registration submitted successfully!</div>
+    </div>
+  </div>
+
+  <script>
+    document.getElementById("treeForm").addEventListener("submit", function(e){
+      e.preventDefault();
+      document.getElementById("successMessage").style.display = "block";
+      this.reset();
+    });
+  </script>
+</body>
+</html>

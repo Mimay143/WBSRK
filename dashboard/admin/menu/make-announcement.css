@@ -1,0 +1,237 @@
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(135deg, #e0f7fa, #f1f8e9);
+  min-height: 100vh;
+}
+
+/* Content Wrapper */
+.content {
+  max-width: 1500px;
+  margin: 40px auto;
+  padding: 0 15px;
+}
+
+/* Page Title */
+.page-title {
+  text-align: center;
+  font-size: 36px;
+  font-weight: 700;
+  margin-bottom: 30px;
+  color: #0d47a1;
+}
+
+/* Form Card */
+.form-card {
+  background: #fff;
+  border-radius: 20px;
+  padding: 25px;
+  box-shadow: 0 10px 20px rgba(0,0,0,0.08);
+  margin-bottom: 30px;
+  transition: transform 0.2s ease;
+}
+
+.form-card:hover {
+  transform: translateY(-4px);
+}
+
+.form-card h2 {
+  margin-bottom: 18px;
+  font-size: 22px;
+  color: #1565c0;
+}
+
+/* Inputs */
+#announcementForm input,
+#announcementForm textarea,
+#announcementForm select {
+  width: 100%;
+  padding: 14px;
+  margin-bottom: 14px;
+  border-radius: 12px;
+  border: 1px solid #cfd8dc;
+  font-size: 15px;
+  background: #fdfdfd;
+  transition: all 0.2s ease;
+}
+
+#announcementForm input:focus,
+#announcementForm textarea:focus,
+#announcementForm select:focus {
+  border-color: #0d47a1;
+  outline: none;
+  box-shadow: 0 0 5px rgba(13,71,161,0.3);
+}
+
+/* Buttons */
+.form-actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.btn-primary {
+  background: linear-gradient(90deg, #0d47a1, #1976d2);
+  color: #fff;
+  border-radius: 12px;
+  border: none;
+  padding: 12px 22px;
+  font-size: 15px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+.btn-secondary {
+  background: #607d8b;
+  color: #fff;
+  border-radius: 12px;
+  border: none;
+  padding: 12px 22px;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.btn-secondary:hover {
+  background: #455a64;
+}
+
+/* Announcement List Grid */
+.announcement-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 20px;
+}
+
+/* Individual Announcement Card */
+.announcement-card-item {
+  background: #fff;
+  padding: 20px;
+  border-radius: 18px;
+  box-shadow: 0 8px 18px rgba(0,0,0,0.1);
+  position: relative;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.announcement-card-item:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 24px rgba(0,0,0,0.12);
+}
+
+/* Pinned Announcements */
+.announcement-card-item.pinned::before {
+  content: "📌 Pinned";
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  background: #fbc02d;
+  color: #fff;
+  font-size: 12px;
+  padding: 3px 8px;
+  border-radius: 8px;
+  font-weight: 600;
+}
+
+/* Card Title */
+.announcement-card-item h3 {
+  margin: 0 0 8px 0;
+  color: #0d47a1;
+  font-size: 20px;
+}
+
+/* Card Content */
+.announcement-card-item p {
+  margin: 5px 0;
+  color: #455a64;
+  font-size: 14px;
+}
+
+/* Card Image */
+.announcement-card-item img {
+  margin-top: 10px;
+  border-radius: 12px;
+  max-width: 100%;
+  object-fit: cover;
+}
+
+/* Actions Buttons */
+.card-actions {
+  margin-top: 12px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.card-actions button {
+  padding: 6px 10px;
+  font-size: 13px;
+  border-radius: 10px;
+  border: none;
+  cursor: pointer;
+  transition: transform 0.15s;
+}
+
+.card-actions button:hover {
+  transform: scale(1.05);
+}
+
+.edit-btn { background: #ffb300; color: #fff; }
+.delete-btn { background: #e53935; color: #fff; }
+.publish-btn { background: #43a047; color: #fff; }
+.unpublish-btn { background: #607d8b; color: #fff; }
+.pin-btn { background: #0288d1; color: #fff; }
+
+/* Modal */
+.modal {
+  display: none;
+  position: fixed;
+  z-index: 999;
+  left: 0; top: 0;
+  width: 100%; height: 100%;
+  background-color: rgba(0,0,0,0.5);
+}
+
+.modal-content {
+  background-color: #fff;
+  margin: 80px auto;
+  padding: 25px;
+  border-radius: 20px;
+  width: 90%;
+  max-width: 500px;
+  text-align: center;
+  animation: fadeIn 0.3s;
+}
+
+.modal-content .close {
+  float: right;
+  font-size: 26px;
+  cursor: pointer;
+  color: #555;
+}
+
+.category-badge {
+  display: inline-block;
+  padding: 4px 10px;
+  background: #29b6f6;
+  color: #fff;
+  border-radius: 12px;
+  font-size: 12px;
+  margin-bottom: 10px;
+}
+
+/* Modal Animation */
+@keyframes fadeIn {
+  from {opacity:0; transform: scale(0.95);}
+  to {opacity:1; transform: scale(1);}
+}
+
+/* Responsive */
+@media(max-width:768px){
+  .form-actions { flex-direction: column; }
+  .announcement-card-item h3 { font-size: 18px; }
+  .announcement-card-item p { font-size: 13px; }
+}

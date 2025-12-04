@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PENRO Admin Panel</title>
+  <link rel="stylesheet" href="admin-dashboard.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js" defer></script>
+</head>
+
+<body>
+
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="logo-section">
+      <img src="../../images/logo.png" alt="PENRO Logo" class="logo" />
+      <h2>PENRO Admin</h2>
+    </div>
+
+    <nav class="menu">
+      <button class="menu-item active" onclick="showContent('dashboard', event)">
+        <img src="../../images/dashboard-icon.webp" class="icon"> <span>Dashboard</span>
+      </button>
+
+      <button class="menu-item" onclick="showContent('manage-info', event)">
+        <img src="../../images/management-icon.png" class="icon"> <span>Information Management</span>
+      </button>
+
+      <button class="menu-item" onclick="showContent('user-management', event)">
+        <img src="../../images/user-management-icon.jpg" class="icon"> <span>User Management</span>
+      </button>
+
+      <button class="menu-item" onclick="showContent('system-logs', event)">
+        <img src="../../images/system-log-icon.png" class="icon"> <span>System Logs</span>
+      </button>
+
+      <button class="menu-item" onclick="showContent('settings', event)">
+        <img src="../../images/announcement-icon.png" class="icon"> <span>Announcements</span>
+      </button>
+    </nav>
+
+    <button id="logoutBtn" class="logout">Logout</button>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="content">
+
+    <!-- Dashboard Section -->
+    <section id="dashboard" class="content-section">
+      <header class="header">
+        <h1>Welcome, Admin!</h1>
+        <p>Here you can monitor and manage system activities.</p>
+        <div class="notifications">
+          <span>🔔 3 Alerts</span>
+        </div>
+      </header>
+
+      <!-- Statistics Cards -->
+      <section class="stats-cards">
+        <div class="card">
+          <h3>Total Users</h3>
+          <p id="totalUsers">0</p>
+        </div>
+
+        <div class="card">
+          <h3>Total Requests</h3>
+          <p id="totalRequests">0</p>
+        </div>
+
+        <div class="card">
+          <h3>Pending</h3>
+          <p id="pendingRequests">0</p>
+        </div>
+
+        <div class="card">
+          <h3>Completed</h3>
+          <p id="completedRequests">0</p>
+        </div>
+
+        <div class="card">
+          <h3>Announcements</h3>
+          <p id="totalAnnouncements">0</p>
+        </div>
+      </section>
+
+      <!-- Quick Access -->
+      <section class="quick-access">
+        <button>➕ Add User</button>
+        <button>📝 Create Announcement</button>
+        <button>📜 View Logs</button>
+      </section>
+
+      <!-- Charts -->
+      <section class="charts">
+        <div class="chart-container">
+          <h3>Submissions Over Time</h3>
+          <canvas id="submissionsChart"></canvas>
+        </div>
+
+        <div class="chart-container">
+          <h3>Most Requested Services</h3>
+          <canvas id="servicesChart"></canvas>
+        </div>
+      </section>
+
+      <!-- Recent Activity -->
+      <section class="recent-activity">
+        <h3>Recent Submissions</h3>
+        <ul id="recentSubmissions"></ul>
+
+        <h3>Recent Users</h3>
+        <ul id="recentUsers"></ul>
+      </section>
+    </section>
+
+    <!-- Other Sections with iframe -->
+    <section id="manage-info" class="content-section">
+      <iframe src="../admin/menu/info-management.html" style="width:100%; height:80vh; border:none;"></iframe>
+    </section>
+
+    <section id="user-management" class="content-section">
+      <iframe src="../admin/menu/user-management.html" style="width:100%; height:80vh; border:none;"></iframe>
+    </section>
+
+    <section id="system-logs" class="content-section">
+      <iframe src="../admin/menu/system-logs.html" style="width:100%; height:80vh; border:none;"></iframe>
+    </section>
+
+    <section id="settings" class="content-section">
+      <iframe src="../admin/menu/make-announcement.html" style="width:100%; height:80vh; border:none;"></iframe>
+    </section>
+
+  </main>
+
+  <!-- Add User Modal -->
+  <div id="addUserModal" class="modal" aria-hidden="true">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>Add User</h3>
+        <button class="icon-btn" data-close="addUserModal">&times;</button>
+      </div>
+      <div class="modal-body">
+        <form id="addUserForm">
+          <input type="text" id="newUsername" placeholder="Username" required>
+          <input type="email" id="newEmail" placeholder="Email" required>
+          <input type="password" id="newPassword" placeholder="Password" required>
+          <select id="newRole" required>
+            <option value="">Select Role</option>
+            <option value="admin">Admin</option>
+            <option value="staff">Staff</option>
+          </select>
+          <button type="submit" class="primary">Add User</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Announcement Modal -->
+  <div id="createAnnouncementModal" class="modal" aria-hidden="true">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>Create Announcement</h3>
+        <button class="icon-btn" data-close="createAnnouncementModal">&times;</button>
+      </div>
+      <div class="modal-body">
+        <form id="announcementForm">
+          <input type="text" id="announcementTitle" placeholder="Title" required>
+          <textarea id="announcementContent" placeholder="Content" required></textarea>
+          <button type="submit" class="primary">Create</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Logs Modal -->
+  <div id="viewLogsModal" class="modal" aria-hidden="true">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>System Logs</h3>
+        <button class="icon-btn" data-close="viewLogsModal">&times;</button>
+      </div>
+      <div class="modal-body">
+        <ul id="logsList"></ul>
+      </div>
+    </div>
+  </div>
+
+  <script src="admin-dashboard.js" defer></script>
+
+</body>
+</html>

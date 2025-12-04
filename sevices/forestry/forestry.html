@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Forestry Services | PENRO-Biliran</title>
+  <link rel="stylesheet" href="forestry.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="background"></div>
+  <button class="back-btn" onclick="window.location.href='../../index.html'"> Back</button>
+
+  <div class="container">
+    <h1>Forestry Services</h1>
+    <div class="services-grid">
+      <div class="service-card" onclick="openService('-ptpr.html')">🌳 <strong>Private Tree Plantation Registration</strong>
+        <p>Register privately planted trees and secure a CTPO for legal harvesting.</p></div>
+
+      <div class="service-card" onclick="openService('-chainsaw-registration.html')">🪚 <strong>Chainsaw Registration</strong>
+        <p>Apply for or renew registration for chainsaws under RA 9175.</p></div>
+
+      <div class="service-card" onclick="openService('-cov-clo.html')">📜 <strong>Certificate of Verification / Lumber Origin</strong>
+        <p>Secure documents for the legal transport of forest products.</p></div>
+
+      <div class="service-card" onclick="openService('-pltp.html')">🪵 <strong>Private Land Timber Permit (PLTP/SPLTP)</strong>
+        <p>Request permits to harvest trees from private property.</p></div>  
+</div>
+  </div>
+
+  <script>
+    function openService(path) { window.location.href = path; }
+  </script>
+</body>
+</html>

@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Urban Greening Program</title>
+  <link rel="stylesheet" href="all-services.css">
+</head>
+<body>
+  <button class="back-btn" onclick="window.location.href='land.html'"> Back</button>
+
+  <div class="main-container">
+     <header>
+        <h1>🌳 Urban Greening Program</h1>
+        <p class="subtitle">Department of Environment and Natural Resources — PENRO Biliran</p>
+      </header>
+
+    <div class="section">
+      <h2>🌿 About the Program</h2>
+      <p>
+        The Urban Greening Program encourages community participation in making cities more livable
+        by planting trees, maintaining parks, and supporting eco-friendly projects and events.
+      </p>
+    </div>
+
+    <div class="section">
+      <h2>🤝 Volunteer / Participate</h2>
+      <div class="form-group">
+          <label for="fullname">Full Name</label>
+          <input type="text" id="fullname" name="fullname" placeholder="e.g., Juan Dela Cruz" required>
+        </div>
+
+        <div class="form-group">
+          <label for="community">Barangay / Community</label>
+          <input type="text" id="community" name="community" placeholder="e.g., Brgy. Bagumbayan" required>
+        </div>
+
+        <div class="form-group">
+          <label for="contact">Email or Contact No.</label>
+          <input type="text" id="contact" name="contact" placeholder="e.g., 09123456789 / juan@email.com" required>
+        </div>
+
+        <div class="form-group">
+          <label for="role">Preferred Role</label>
+          <select id="role" name="role" required>
+            <option value="">-- Select --</option>
+            <option>Tree Planting Volunteer</option>
+            <option>Donor</option>
+            <option>Event Organizer</option>
+          </select>
+        </div>
+
+        <button type="submit" class="submit-btn">🌱 Join the Program</button>
+      <div id="successMessage" class="success-message">✅ Joining the program submitted successfully!</div>
+    </div>
+  </div>
+
+  <script>
+    document.getElementById("treeForm").addEventListener("submit", function(e){
+      e.preventDefault();
+      document.getElementById("successMessage").style.display = "block";
+      this.reset();
+    });
+  </script>
+</body>
+</html>

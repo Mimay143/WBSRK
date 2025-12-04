@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Announcements</title>
+  <link rel="stylesheet" href="make-announcement.css">
+</head>
+<body>
+
+<main class="content">
+  <h1 class="page-title">📢 Announcements</h1>
+
+  <!-- Add Announcement Form -->
+  <div class="form-card">
+    <h2>Create New Announcement</h2>
+    <form id="announcementForm">
+      <input type="text" id="title" placeholder="Title" required>
+      <textarea id="content" placeholder="Write your announcement..." rows="4" required></textarea>
+
+      <select id="category" required>
+        <option value="">Select Category</option>
+        <option value="System Notice">System Notice</option>
+        <option value="Holiday">Holiday</option>
+        <option value="Urgent">Urgent</option>
+      </select>
+
+      <input type="date" id="expiry">
+      <input type="file" id="image">
+
+      <div class="form-actions">
+        <button type="submit" class="btn-primary">Add Announcement</button>
+        <button type="button" id="previewBtn" class="btn-secondary">Preview</button>
+      </div>
+    </form>
+  </div>
+
+  <!-- Preview Modal -->
+  <div id="previewModal" class="modal">
+    <div class="modal-content">
+      <span class="close">&times;</span>
+      <h2 id="previewTitle"></h2>
+      <p id="previewCategory" class="category-badge"></p>
+      <p id="previewContent"></p>
+      <img id="previewImage" src="" alt="" style="max-width:100%; display:none; border-radius:12px;">
+      <p id="previewExpiry"></p>
+    </div>
+  </div>
+
+  <!-- Announcements List -->
+  <div id="announcementList" class="announcement-list"></div>
+
+</main>
+
+<script src="make-announcement.js"></script>
+</body>
+</html>

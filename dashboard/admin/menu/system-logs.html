@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>System Logs</title>
+  <link rel="stylesheet" href="system-logs.css">
+</head>
+<body>
+
+  <main class="content">
+
+    <h1 class="page-title">System Logs</h1>
+
+    <!-- Filter Card -->
+    <div class="filter-card">
+
+      <div class="search-row">
+        <input type="text" id="searchInput" placeholder="Search logs...">
+        <button id="searchBtn">Search</button>
+      </div>
+
+      <div class="filter-row">
+        <select id="userFilter">
+          <option value="">All Users</option>
+          <option value="Admin">Admin</option>
+          <option value="Staff">Staff</option>
+          <option value="Client">Client</option>
+        </select>
+
+        <input type="date" id="dateFilter">
+
+        <button id="clearFilters" class="clear-btn">Clear Filters</button>
+      </div>
+
+    </div>
+
+    <!-- Logs Table -->
+    <div class="table-card">
+      <table class="logs-table">
+        <thead>
+          <tr>
+            <th>User</th>
+            <th>Role</th>
+            <th>Action</th>
+            <th>Date & Time</th>
+          </tr>
+        </thead>
+        <tbody id="logsBody"></tbody>
+      </table>
+    </div>
+
+  </main>
+
+<script src="system-logs.js"></script>
+</body>
+</html>

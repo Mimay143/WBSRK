@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Login</title>
+  <link rel="stylesheet" href="login.css">
+</head>
+<body>
+
+  <a href="../index.html" class="back-button">Back</a>
+
+  <div class="container">
+    <h2 class="logo-heading">
+      <img src="../images/logo.png" alt="Logo">
+      <p class="subtitle">
+        Department of Environment and Natural Resources — PENRO Biliran
+      </p>
+    </h2>
+
+    <button class="role-btn" data-role="Admin">Admin Login</button>
+    <button class="role-btn" data-role="Staff">Staff Login</button>
+    <button class="role-btn" data-role="Client">Client Login</button>
+
+    <p style="text-align:center; margin-top:20px;">
+      Don’t have an account? <a href="register.html">Register here</a>
+    </p>
+  </div>
+
+  <!-- Role Login Modal -->
+  <div class="modal" id="roleModal">
+    <div class="modal-content">
+      <span class="close-btn">&times;</span>
+      <h3 id="modalRoleTitle">Login</h3>
+      <input type="text" id="modalUsername" placeholder="Username" />
+      <input type="password" id="modalPassword" placeholder="Password" />
+      <button id="modalLoginBtn">Login</button>
+    </div>
+  </div>
+
+  <script src="login.js"></script>
+</body>
+</html>

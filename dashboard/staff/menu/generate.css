@@ -1,0 +1,123 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap');
+
+:root {
+  --background: #e9edf5;  /* ✅ colored BG as requested */
+  --card: #ffffff;
+  --text: #1e293b;
+  --muted: #64748b;
+  --primary: #2d6a4f;
+  --success: #0f766e;
+  --shadow: rgba(2,6,23,0.08);
+  --radius: 12px;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background: #f8fafc; 
+  color: var(--text);
+  padding: 35px;
+}
+
+.container {
+  max-width: 1700px;
+  margin: auto;
+}
+
+h1 { font-size: 26px; font-weight: 600; margin-bottom: 15px;}
+
+
+.controls {
+  display: grid;
+  gap: 14px;
+  background: var(--card);
+  padding: 18px;
+  border-radius: var(--radius);
+  box-shadow: 0 6px 20px var(--shadow);
+  margin-bottom: 24px;
+}
+
+input, select {
+  padding: 10px 14px;
+  border: 1px solid #d1d9e6;
+  border-radius: 8px;
+  font-size: 15px;
+  font-family: inherit;
+  outline: none;
+  background: #f8fbff;
+  width: 100%;
+}
+
+.btn {
+  padding: 10px 16px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 15px;
+}
+
+.btn.primary {
+  background: var(--primary);
+  color: white;
+  box-shadow: 0 6px 18px rgba(37,99,235,0.28);
+}
+
+.btn.success {
+  background: var(--success);
+  color: white;
+}
+
+.btn.success:hover {
+  opacity: 0.92;
+}
+
+.btn.success:active {
+  transform: scale(0.98);
+}
+
+.card {
+  background: var(--card);
+  padding: 18px;
+  border-radius: var(--radius);
+  box-shadow: 0 6px 22px var(--shadow);
+}
+
+.date-group {
+  display: flex;
+  gap: 14px;
+}
+
+.date-group div {
+  flex: 1;
+}
+
+.date-group label {
+  font-size: 13px;
+  color: var(--muted);
+  margin-bottom: 4px;
+  display: block;
+}
+
+.analytics {
+  background: #f1f5f9;
+  padding: 12px;
+  border-radius: 8px;
+  margin-top: 14px;
+}
+
+.analytics h4 {
+  margin-bottom: 8px;
+  font-size: 15px;
+}
+
+.analytics span {
+  font-weight: 700;
+}
+
+.btn.success { margin-top: 16px; }

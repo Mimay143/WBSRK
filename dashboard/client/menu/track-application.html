@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Track Application - PENRO Client</title>
+  <link rel="stylesheet" href="track.css" />
+</head>
+<body>
+  <div class="track-container">
+    <header class="header">
+      <h1>📋 Track Your Application</h1>
+    </header>
+
+    <section class="search-section">
+      <input type="text" id="searchInput" placeholder="Enter Reference ID or Tracking Number..." />
+      <button id="searchBtn">Search</button>
+    </section>
+
+    <section class="details-section" id="detailsSection" style="display:none;">
+      <div class="card">
+        <h2>Application Details</h2>
+        <p><strong>Reference ID:</strong> <span id="refID"></span></p>
+        <p><strong>Request Type:</strong> <span id="reqType"></span></p>
+        <p><strong>Date Submitted:</strong> <span id="dateSubmitted"></span></p>
+        <p><strong>Status:</strong> <span id="appStatus"></span></p>
+        <p><strong>Staff Remarks:</strong> <span id="staffRemarks">No remarks yet</span></p>
+
+        <h3>Attached Files</h3>
+        <ul id="attachedFiles"></ul>
+
+        <h3>Timeline / History</h3>
+        <ul id="timelineList"></ul>
+      </div>
+    </section>
+  </div>
+
+  <script src="track.js" defer></script>
+</body>
+</html>

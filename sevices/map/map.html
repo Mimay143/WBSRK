@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Map-Based Services | PENRO-Biliran</title>
+  <link rel="stylesheet" href="map.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+</head>
+
+<body>
+  <!-- Background (same style as other pages) -->
+  <div class="background"></div>
+
+  <!-- Back Button -->
+  <button class="back-btn" onclick="window.location.href='../../index.html'"> Back</button>
+
+  <!-- Main container -->
+  <div class="container">
+    <h1>Map-Based Services</h1>
+
+    <!-- ✅ Google Map Section -->
+    <section class="map-section">
+      <div class="map-icon-wrapper">
+        <a 
+            href="https://www.google.com/maps/place/Biliran/@11.5656747,124.3972322,12z" 
+            target="_blank" 
+            title="View Biliran Island on Google Maps"
+            class="map-icon-container"
+        >
+            <img src="../../images/google-map.png" alt="Google Maps Icon" class="map-icon" />
+            </a>
+        <p class="map-label">Click the icon to open Biliran Island on Google Maps</p>
+    </div>
+
+      <!-- Embedded Map -->
+      <div class="map-iframe-wrapper">
+        <iframe 
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d125572.71289910203!2d124.41222436034317!3d11.547466889671196!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3309a2bc0eaa42cd%3A0x8e497e355ab3ad97!2sBiliran!5e0!3m2!1sen!2sph!4v1719732719929!5m2!1sen!2sph" 
+          width="100%" 
+          height="400" 
+          style="border:1px solid #ccc; border-radius:10px;" 
+          allowfullscreen 
+          loading="lazy" 
+          referrerpolicy="no-referrer-when-downgrade"
+          title="Embedded Map of Biliran Island">
+        </iframe>
+      </div>
+    </section>
+
+    <!-- ✅ Services Section (same layout as Land Services) -->
+    <div class="services-grid">
+      <a href="-land-use.html" class="service-card">
+        <h3>📍 Land Use & Classification Maps</h3>
+        <p>Shows forest lands, alienable and disposable lands, and protected areas.</p>
+      </a>
+
+      <a href="-forest-management.html" class="service-card">
+        <h3>🌲 Forest Management Maps</h3>
+        <p>Monitor reforestation, logging permits, and forest cover trends.</p>
+      </a>
+
+      <a href="-protected-areas.html" class="service-card">
+        <h3>🦅Protected Area Maps</h3>
+        <p>Displays national parks, wildlife sanctuaries, and conservation zones.</p>
+      </a>
+      
+      <a href="-hazard-risk.html" class="service-card">
+        <h3>⚠️ Hazard & Risk Maps</h3>
+        <p>Visualize disaster-prone areas for planning and safety measures.</p>
+      </a>
+    </div>
+  </div>
+</body>
+</html>

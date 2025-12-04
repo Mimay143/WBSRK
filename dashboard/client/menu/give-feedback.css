@@ -1,0 +1,104 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Poppins", sans-serif;
+}
+
+body {
+    background: #f5f7fa;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 40px 20px;
+}
+
+.container {
+    width: 100%;
+    max-width: 1000px;
+    background: #ffffff;
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+}
+
+h2 {
+    text-align: center;
+    font-size: 24px;
+    font-weight: 600;
+    margin-bottom: 50px;
+}
+
+/* Labels */
+.label {
+    font-weight: 500;
+    margin: 15px 0 5px;
+}
+
+/* Select dropdown */
+.input-select {
+    width: 100%;
+    padding: 12px;
+    border-radius: 10px;
+    border: 1px solid #ccc;
+    outline: none;
+    background: #fff;
+}
+
+/* Star Rating */
+.star-rating {
+    font-size: 32px;
+    cursor: pointer;
+    color: #ccc;
+}
+
+.star {
+    padding: 5px;
+    transition: 0.2s;
+}
+
+.star.active,
+.star:hover,
+.star:hover ~ .star {
+    color: #ffcc00;
+}
+
+/* Textarea */
+.input-textarea {
+    width: 100%;
+    height: 120px;
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 10px;
+    resize: none;
+}
+
+/* Button */
+.btn-submit {
+    width: 100%;
+    margin-top: 20px;
+    padding: 12px;
+    background: #004d40;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 16px;
+    transition: 0.2s;
+}
+
+.btn-submit:hover {
+    background: #004d40;
+}
+
+/* Success message */
+.success {
+    margin-top: 15px;
+    text-align: center;
+    color: #28a745;
+    font-weight: 500;
+}
+
+.hidden {
+    display: none;
+}

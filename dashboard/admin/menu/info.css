@@ -1,0 +1,336 @@
+:root {
+  --bg: #f4f6f9;
+  --card: #ffffff;
+  --text: #2c3e50;
+  --muted: #6b778c;
+  --primary: #1a73e8;
+  --primary-dark: #0c5fd6;
+  --danger: #e74c3c;
+  --border: #d9dee8;
+  --row-alt: #f9fbfd;
+  --radius: 12px;
+  --shadow: 0 6px 18px rgba(0,0,0,0.08);
+  --transition: 0.3s ease;
+}
+
+/* =========================
+   Base Reset & Typography
+========================= */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Segoe UI", Roboto, Arial, sans-serif;
+  background: var(--bg);
+  margin: 0;
+  padding: 2rem;
+  color: var(--text);
+  line-height: 1.5;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  margin: 0;
+}
+
+p {
+  margin: 0.4rem 0 1rem;
+  color: var(--muted);
+}
+
+button {
+  cursor: pointer;
+  transition: all var(--transition);
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* =========================
+   Containers & Cards
+========================= */
+.info-container, .tab-content, .form-card {
+  background: var(--card);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 1.5rem 2rem;
+  animation: fadeIn .35s ease;
+}
+
+.form-card:hover {
+  transform: translateY(-2px);
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* =========================
+   Headers
+========================= */
+header, .module-header {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.module-header h1, .module-header h2 {
+  font-weight: 700;
+  color: var(--primary);
+}
+
+.module-header h1 { font-size: 2rem; }
+
+/* =========================
+   Filters
+========================= */
+.filters {
+  margin-top: 1.5rem;
+  background: #f7f9fc;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1rem;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.03);
+}
+
+.filters-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 0.75rem;
+}
+
+.filters input,
+.filters select {
+  width: 100%;
+  padding: 0.6rem 0.85rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  font-size: 0.95rem;
+  background: #fff;
+  transition: border-color var(--transition), box-shadow var(--transition);
+}
+
+.filters input:focus,
+.filters select:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(26,115,232,0.15);
+  outline: none;
+}
+
+.ghost {
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--text);
+  border-radius: var(--radius);
+  padding: 0.6rem 1rem;
+  transition: background var(--transition);
+}
+
+.ghost:hover {
+  background: #eef3f9;
+}
+
+/* =========================
+   Forms & Inputs
+========================= */
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+}
+
+.form-group label {
+  font-weight: 500;
+  margin-bottom: 0.25rem;
+}
+
+input, select, textarea {
+  padding: 0.6rem 0.85rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  font-size: 0.95rem;
+  width: 100%;
+  transition: border-color var(--transition), box-shadow var(--transition);
+}
+
+input:focus, select:focus, textarea:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(26,115,232,0.15);
+  outline: none;
+}
+
+textarea { resize: vertical; min-height: 80px; }
+
+.form-actions {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  margin-top: 1rem;
+}
+
+.primary {
+  background: var(--primary);
+  color: #fff;
+  border: none;
+  border-radius: var(--radius);
+  padding: 0.65rem 1.25rem;
+  font-weight: 600;
+  transition: all var(--transition);
+}
+
+.primary:hover {
+  background: var(--primary-dark);
+  transform: translateY(-1px);
+}
+
+/* =========================
+   Grid Layout
+========================= */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1rem;
+}
+
+/* =========================
+   Tables
+========================= */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 0.75rem;
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.04);
+}
+
+th, td {
+  padding: 0.75rem;
+  border: 1px solid #e5e8ef;
+  font-size: 0.95rem;
+}
+
+th {
+  background: var(--primary);
+  color: #fff;
+  font-weight: 600;
+  position: sticky;
+  top: 0;
+  z-index: 1;
+}
+
+tr:nth-child(even) { background: var(--row-alt); }
+tr:hover { background: #eaf1fc; }
+
+table td button {
+  background: var(--danger);
+  color: #fff;
+  padding: 5px 10px;
+  border-radius: 4px;
+  border: none;
+  transition: all var(--transition);
+}
+
+table td button:hover {
+  background: #b71c1c;
+}
+
+/* =========================
+   Tabs
+========================= */
+.tabs {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+
+.tab-btn {
+  padding: 10px 15px;
+  border: none;
+  background: #3498db;
+  color: white;
+  border-radius: 5px;
+  transition: background var(--transition), transform 0.1s;
+}
+
+.tab-btn.active {
+  background: #1e40af;
+}
+
+.tab-btn:hover {
+  transform: translateY(-1px);
+}
+
+.tab-content {
+  display: none;
+  background: var(--card);
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0 3px 6px rgba(0,0,0,0.1);
+}
+
+.tab-content.active {
+  display: block;
+}
+
+/* =========================
+   Virtual Keyboard
+========================= */
+.keyboard-grid {
+  display: grid;
+  grid-template-columns: repeat(10, 1fr);
+  gap: 0.5rem;
+}
+
+.keyboard-key {
+  padding: 0.8rem 0;
+  background: linear-gradient(to bottom, #1a2a44, #2a3f6b);
+  color: #fff;
+  border-radius: 8px;
+  text-align: center;
+  font-size: 1.1rem;
+  font-weight: 600;
+  cursor: pointer;
+  user-select: none;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+  transition: all 0.2s ease;
+}
+
+.keyboard-key:hover {
+  background: linear-gradient(to bottom, #3b5ca0, #1a73e8);
+  transform: translateY(-2px);
+}
+
+.keyboard-key:active {
+  background: linear-gradient(to bottom, #0c2b60, #144ea8);
+  transform: translateY(1px);
+}
+
+.keyboard-key.wide { grid-column: span 2; }
+.keyboard-key.extra-wide { grid-column: span 3; }
+
+/* =========================
+   Responsive
+========================= */
+@media (max-width: 900px) {
+  .grid { grid-template-columns: 1fr 1fr; }
+  .filters-row { grid-template-columns: 1fr 1fr 1fr; }
+}
+
+@media (max-width: 560px) {
+  .grid { grid-template-columns: 1fr; }
+  .filters-row { grid-template-columns: 1fr; }
+  .keyboard-grid { grid-template-columns: repeat(5, 1fr); }
+  .keyboard-key { font-size: 1.3rem; padding: 1rem 0; }
+}

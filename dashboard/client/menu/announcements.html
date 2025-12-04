@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Announcements</title>
+    <link rel="stylesheet" href="announcements.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<div class="container">
+    <h2>📢 Announcements</h2>
+
+    <!-- Search Bar -->
+    <div class="search-area">
+    <input type="text" id="searchBar" class="search-input" placeholder="Search announcements...">
+    <button class="search-btn" onclick="searchAnnouncements()">Search</button>
+</div>
+
+    <!-- Announcements List -->
+    <div id="announcementList" class="announcement-list">
+        <!-- JS will populate here -->
+    </div>
+</div>
+
+<!-- Modal (Full Announcement View) -->
+<div id="modal" class="modal hidden">
+    <div class="modal-content">
+        <span class="close-btn" onclick="closeModal()">&times;</span>
+        <h3 id="modalTitle"></h3>
+        <p id="modalDate" class="modal-date"></p>
+        <p id="modalContent"></p>
+        <p id="modalExpiry" class="expiry"></p>
+    </div>
+</div>
+
+<script src="announcements.js"></script>
+</body>
+</html>
